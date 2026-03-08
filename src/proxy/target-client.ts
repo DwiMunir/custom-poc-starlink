@@ -36,10 +36,10 @@ export class TargetClient {
   }
 }
 
-export function createTargetClient(baseURL: string): TargetClient {
+export function createTargetClient(baseURL: string, timeoutMs: number): TargetClient {
   const http = axios.create({
     baseURL,
-    timeout: 5000,
+    timeout: timeoutMs,
   });
 
   return new TargetClient(http);
